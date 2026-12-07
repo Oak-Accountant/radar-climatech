@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <style>
 /* Layout: mesmo catálogo dos painéis de Natal e Coffee Break, aqui para manutenção e PMOC
-   de ar-condicionado, instalação, refrigeração e fornecimento. Ponto de saída: Ribeirão Preto/SP; região = até 60 km; raio total de 250 km.
+   de ar-condicionado, instalação, refrigeração e fornecimento. Ponto de saída: Ribeirão Preto/SP; região = até 60 km; raio de 250 km em SP e 300 km em MG (Triângulo e Sul de Minas).
    Paleta da Duarte Carvalho Consultoria (azul-marinho) com verde-folha no destaque. */
 :root {
   --papel: #f5f4f1;
@@ -215,9 +215,9 @@ details.mais summary { cursor: pointer; font-size: 0.88rem; font-weight: 600; co
 <body>
 <div class="casca">
   <header>
-    <div class="marca"><div class="selo" aria-hidden="true">DC</div><div>Preparado por <b>Duarte Carvalho Consultoria</b> para a <b>Climatech</b> · até 250 km de Ribeirão Preto · <span id="coleta">PNCP</span></div></div>
-    <h1>Radar Climatech: licitações de <em>manutenção e PMOC, instalação, refrigeração e ar-condicionado</em> até 250 km de Ribeirão Preto</h1>
-    <p class="sub">Licitações com proposta aberta até 250 km de Ribeirão Preto, separadas entre a região de Ribeirão (até 60 km) e de 60 a 250 km. Cada ficha traz prazo, valor, itens com preço máximo e a distância de Ribeirão Preto.</p>
+    <div class="marca"><div class="selo" aria-hidden="true">DC</div><div>Preparado por <b>Duarte Carvalho Consultoria</b> para a <b>Climatech</b> · SP e MG a partir de Ribeirão Preto · <span id="coleta">PNCP</span></div></div>
+    <h1>Radar Climatech: licitações de <em>manutenção e PMOC, instalação, refrigeração e ar-condicionado</em> em SP e no Triângulo e Sul de Minas</h1>
+    <p class="sub">Licitações com proposta aberta em SP até 250 km de Ribeirão Preto e em MG até 300 km (Uberaba, Uberlândia, Passos, São Sebastião do Paraíso), separadas entre a região de Ribeirão (até 60 km) e o restante. Cada ficha traz prazo, valor, itens com preço máximo e a distância de Ribeirão Preto.</p>
     <div class="placar" id="placar"></div>
   </header>
 
@@ -239,8 +239,8 @@ details.mais summary { cursor: pointer; font-size: 0.88rem; font-weight: 600; co
         </div>
         <div class="campo">
           <label for="f-km">Distância de Ribeirão Preto (ponto de saída)</label>
-          <input type="range" id="f-km" min="25" max="250" step="25" value="250">
-          <span class="valor-range" id="f-km-v">até 250 km</span>
+          <input type="range" id="f-km" min="25" max="300" step="25" value="300">
+          <span class="valor-range" id="f-km-v">até 300 km</span>
         </div>
         <div class="campo">
           <span class="rot">Tipo</span>
@@ -288,10 +288,12 @@ details.mais summary { cursor: pointer; font-size: 0.88rem; font-weight: 600; co
       <div class="lista" id="lista"><div class="vazio">Carregando as licitações…</div></div>
       <div class="mapa" id="mapa" hidden>
         <div class="quadro" id="quadro">
-          <svg id="svg" role="img" aria-label="Mapa do estado de São Paulo com as licitações por município"></svg>
+          <svg id="svg" role="img" aria-label="Mapa de SP e MG com as licitações por município"></svg>
           <div class="zoom">
-            <button type="button" data-z="tudo">Estado todo</button>
-            <button type="button" data-z="itapeva">Capital</button>
+            <button type="button" data-z="tudo">Tudo</button>
+            <button type="button" data-z="SP">SP</button>
+            <button type="button" data-z="MG">MG</button>
+            <button type="button" data-z="itapeva">Ribeirão</button>
             <button type="button" data-z="+" aria-label="Aproximar">+</button>
             <button type="button" data-z="-" aria-label="Afastar">−</button>
           </div>
@@ -303,7 +305,7 @@ details.mais summary { cursor: pointer; font-size: 0.88rem; font-weight: 600; co
           <div class="cartao"><h4>Mais perto de Ribeirão</h4><ol class="ranking" id="ranking"></ol></div>
         </div>
       </div>
-      <p class="nota" id="nota-fonte">Fonte: Portal Nacional de Contratações Públicas (PNCP), busca de licitações com proposta aberta até 250 km de Ribeirão Preto (SP) (concorrência eletrônica, pregão eletrônico e presencial, e dispensa; data e hora no topo da página). Itens, preços máximos e documentos (edital, termo de referência e anexos) vêm da API do PNCP; os documentos abrem direto no PNCP. Distâncias em linha reta a partir de Ribeirão Preto, aproximadas; a estrada é maior. Ficaram de fora ar-condicionado automotivo e de frota, ar comprimido e obras de engenharia. Antes de decidir, leia o edital: registro no CREA ou CRT, atestados e CAT, visita técnica, garantia e forma de pagamento estão lá.</p>
+      <p class="nota" id="nota-fonte">Fonte: Portal Nacional de Contratações Públicas (PNCP), busca de licitações com proposta aberta em SP até 250 km e em MG até 300 km de Ribeirão Preto (SP) (concorrência eletrônica, pregão eletrônico e presencial, e dispensa; data e hora no topo da página). Itens, preços máximos e documentos (edital, termo de referência e anexos) vêm da API do PNCP; os documentos abrem direto no PNCP. Distâncias em linha reta a partir de Ribeirão Preto, aproximadas; a estrada é maior. Ficaram de fora ar-condicionado automotivo e de frota, ar comprimido e obras de engenharia. Antes de decidir, leia o edital: registro no CREA ou CRT, atestados e CAT, visita técnica, garantia e forma de pagamento estão lá.</p>
     </main>
   </div>
 </div>
@@ -317,8 +319,8 @@ const brl = (c) => c == null ? "sigiloso" : "R$ " + (c / 100).toLocaleString("pt
 const brlCurto = (c) => c >= 100000000 ? "R$ " + (c / 100000000).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " mi" : "R$ " + Math.round(c / 100000).toLocaleString("pt-BR") + " mil";
 const num = (s) => { const n = Number(s); return Number.isFinite(n) ? n : null; };
 const agora = new Date();
-const REGIOES = [["itapeva", "Região de Ribeirão Preto (até 60 km)"], ["outras", "De 60 a 250 km"]];
-const UFS = [["SP", "São Paulo"]];
+const REGIOES = [["itapeva", "Região de Ribeirão Preto (até 60 km)"], ["outras", "Mais de 60 km (SP e MG)"]];
+const UFS = [["SP", "São Paulo"], ["MG", "Minas Gerais"]];
 const TIPOS = ["Manutenção e PMOC", "Instalação e remanejamento", "Refrigeração e câmara fria", "Fornecimento de ar-condicionado"];
 const DRONE = TIPOS[0];
 let CAIXAS = {};
@@ -343,7 +345,7 @@ const fmtQuando = (o) => {
 
 async function carregar() {
   try {
-    const [r1, r2] = await Promise.all([fetch("licitacoes.json", { cache: "no-cache" }), fetch("mapa_sp.json")]);
+    const [r1, r2] = await Promise.all([fetch("licitacoes.json", { cache: "no-cache" }), fetch("mapa_sp_mg.json")]);
     const d = await r1.json(); MAPA = await r2.json();
     // Ribeirão Preto é o único ponto de saída: região = até 60 km (a variável ITAPEVA guarda o índice de Ribeirão Preto no mapa)
     L = [].concat(d.licitacoes || []).filter((o) => o.km != null); ITAPEVA = d.itapeva;
